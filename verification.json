@@ -1,0 +1,84 @@
+{
+  "source": "eb91c19f29fdda341a62a58fcfe5b55c8b0246e5",
+  "cache": "Only pinned .lake/packages reused. No project objects.",
+  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_deps": 9,
+  "steps": [
+    {
+      "command": "lake --wfail build",
+      "exit_code": 0,
+      "output": [
+        "✔ [722/725] Built Johnson (4.9s)",
+        "✔ [724/725] Built Reduction (970ms)",
+        "Build completed successfully (725 jobs)."
+      ]
+    },
+    {
+      "command": "python3 check_axioms.py",
+      "exit_code": 0,
+      "output": [
+        "'Johnson.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.near_symm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.near_card' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.delete_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.rainbow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.same_outside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.site_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.assemble_outer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.assemble_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.assemble_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.split_set' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.extend' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.completion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.full_iff_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.full_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.problem_835_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Johnson.parity' depends on axioms: [propext, Quot.sound]",
+        "'Johnson.odd_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "PASS 21 explicit declarations"
+      ]
+    },
+    {
+      "command": "lake env leanchecker -v Johnson",
+      "exit_code": 0,
+      "output": [
+        "replaying Johnson"
+      ]
+    },
+    {
+      "command": "lake env leanchecker -v Reduction",
+      "exit_code": 0,
+      "output": [
+        "replaying Reduction"
+      ]
+    },
+    {
+      "command": "python3 check_examples.py",
+      "exit_code": 0,
+      "output": [
+        "k=2: valid reconstruction verified on every triple",
+        "k=4: matchings [[[0, 1], [2, 3], [4, 5]], [[0, 2], [1, 4], [3, 5]], [[0, 3], [1, 5], [2, 4]], [[0, 4], [1, 3], [2, 5]], [[0, 5], [1, 2], [3, 4]]]",
+        "sample cycle [([0, 1, 2], 2), ([0, 1, 2], 3), ([0, 1, 5], 3), ([0, 1, 5], 1), ([0, 1, 3], 1), ([1, 2, 3], 1), ([1, 2, 3], 2), ([0, 1, 2], 2)]",
+        "k=4: six complementary outer assignments up to colour names, odd cycle lengths {7: 6}"
+      ]
+    }
+  ],
+  "utc": "2026-12-29T23:52:52.633195+00:00",
+  "source_sha256": {
+    ".github/workflows/lean.yml": "b5ac6c77d602b5da7136e796c1501326362299711c4b8a5118cdeda6aa138453",
+    ".gitignore": "e8cb1cedd4898cecae8251a51f505837a4e99e8fe6bab99a5df27d86296dbe2a",
+    "Audit.lean": "3bf1ca115d225fef06f5b02d7d40cde58b1c4f499701aa7ad7afbd972d9b9d8b",
+    "Johnson.lean": "dee42fbad69ae6d2cac55e839d37431ce0a9ac4640a68ba18da123d1241ea4b4",
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "README.md": "4e43de32255299f9d51c8516d298d0f881ea25dbcd17c5daf61f8185cd3684b9",
+    "Reduction.lean": "c4ee1d449f293946d4977905cab481393aee77b970778046c0e44249b4014996",
+    "check_axioms.py": "b3e1693e184663f3073361091bae686efcc4107563893b66cfc4540ec7804495",
+    "check_examples.py": "39c44193b4d681971059a27cc9acc78729dbcd1f928d9d052872280dd12a2caa",
+    "lake-manifest.json": "d5f67b2967282f1d70613aeda3960c5ad18a47779e955dd69187daf9903c90d0",
+    "lakefile.toml": "958426784f09a795919d1444e40e1bdf5389171d089c8aa05264ae81640366ec",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  }
+}
