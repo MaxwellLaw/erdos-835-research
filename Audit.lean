@@ -1,0 +1,22 @@
+import Reduction
+#print axioms Johnson.lift_iff
+#print axioms Johnson.near_symm
+#print axioms Johnson.near_card
+#print axioms Johnson.delete_one
+#print axioms Johnson.rainbow_iff
+#print axioms Johnson.same_outside
+#print axioms Johnson.site_size
+#print axioms Johnson.same_side
+#print axioms Johnson.cross
+#print axioms Johnson.forced
+#print axioms Johnson.assemble_outer
+#print axioms Johnson.assemble_first
+#print axioms Johnson.assemble_second
+#print axioms Johnson.split_set
+#print axioms Johnson.extend
+#print axioms Johnson.completion_iff
+#print axioms Johnson.full_iff_rainbow
+#print axioms Johnson.full_iff_test
+#print axioms Johnson.problem_835_iff
+#print axioms Johnson.parity
+#print axioms Johnson.odd_obstruction

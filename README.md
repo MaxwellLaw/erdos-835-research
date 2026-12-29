@@ -1,0 +1,110 @@
+# A two-point completion test for Erdős 835
+
+Author and Lean formalization author: MaxwellLaw.
+The author, MaxwellLaw, used AI as an assistive tool.
+
+This repository gives a kernel-checkable reduction and a certificate for
+rejecting individual partial assignments. **The existence question remains
+open here.** There is no assertion of priority for the underlying graph
+ideas or of eligibility for a whole-problem award.
+
+## Question and theorem
+
+[Erdős 835](https://www.erdosproblems.com/835) asks whether for **some**
+integer k > 2 the k-subsets of a 2k-element set can be coloured with k+1
+colours so that every (k+1)-subset contains every colour.
+See [the pinned Formal Conjectures wording](https://github.com/google-deepmind/formal-conjectures/blob/b42a5b46ac502db3ae1d58bfa2e1fb0558ec12f1/FormalConjectures/ErdosProblems/835.lean)
+and [JSP-000691](https://github.com/TheJustinSunPrize/awards/blob/f6ef7124a8569d2549c2614c6cf64e8da9b32d5e/problems/catalog-0601-0700.md#JSP-000691).
+The local predicate `Full` quantifies colours on the subtype of actual
+k-sets, with membership of each colour expressed by an existential witness.
+No open theorem from another project is imported.
+
+Fix two distinct points x and y. Only guess colours on the **outside**
+k-sets, those containing both points or neither. A site S is a (k−1)-set
+avoiding x and y. The two missing k-sets at S are S+x and S+y.
+Two sets of the same size are adjacent when they differ in one point.
+
+The theorem [Johnson.completion_iff](Johnson.lean) says a given outside
+assignment extends exactly when all three tests pass.
+
+1. Adjacent outside sets have different colours.
+2. At each site, exactly two colours are absent from the outside
+   neighbours of S+x.
+3. Form a graph with one vertex (S,a) for each available colour a at S.
+   Join the two vertices at each site. Join vertices at adjacent sites
+   when they have the same colour. This graph must be bipartite.
+
+[Johnson.problem_835_iff](Reduction.lean) retains the quantifiers over k,
+the ground set Fin (2*k), and k+1 colours. The reduction searches over
+outside assignments. For any fixed such assignment the remaining problem
+is a graph traversal. On 2k points there are 2 binom(2k−2,k−2) outside
+sets and binom(2k−2,k−1) sites. The code permits arbitrary values of the
+outside function on other inputs and never constrains those values.
+
+## Proof and certificate
+
+On any (k+1)-set the k-subsets correspond bijectively to the point
+deleted. Having all k+1 colours there is equivalent to pairwise distinct
+colours. Each adjacent pair has this form in its union. This proves
+`rainbow_iff`. The bridge `full_iff_rainbow` removes the auxiliary values
+on sets of other sizes.
+
+The outside neighbours of S+x and S+y coincide by exchanging x and y.
+The (k+1)-set S+x+y has these two deletions and k−1 outside deletions.
+Consequently in any completion the two colours at S are exactly the
+available pair. This is `forced`. Within either layer adjacency is
+adjacency of sites. Across layers S+x and T+y are adjacent precisely
+when S=T. These facts are `same_outside`, `same_side` and `cross`.
+
+Use the bit at (S,a) to specify which layer receives a. Opposite bits
+at S assign the two distinct colours once each. Edges between sites
+prevent a colour from repeating on adjacent sets in either layer. This
+is precisely `lift_iff`. The construction `assemble` and its proof
+`extend` check all nine ordered pairs of layer types. The reverse
+construction reads off the two bits from a completion.
+
+A closed walk of odd length in this graph rules out the particular
+outside assignment by [Johnson.odd_obstruction](Reduction.lean).
+The formal graph includes unused isolated pairs so that its vertex type
+does not depend on finding the available colours first.
+
+## Small examples and verification
+
+Run from the project root with elan and Python 3.10 or later.
+
+```sh
+lake exe cache get
+lake --wfail build
+python3 check_axioms.py
+lake env leanchecker -v Johnson
+lake env leanchecker -v Reduction
+python3 check_examples.py
+```
+
+Lean is pinned to 4.33.1. Mathlib is pinned to
+`0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
+revisions in the manifest. The [audit](Audit.lean) explicitly reports
+all 21 theorem declarations. The checker allows only propext,
+Classical.choice and Quot.sound.
+
+[The independent Python examples](check_examples.py) reconstruct a valid
+k=2 colouring and verify every triple. For k=4 they take the six
+one-factorizations of the labelled complete graph on six points up to
+colour names. Assign a colour to each pair from its matching, then give
+the pair with both distinguished points and its complement this colour.
+Every one of these outside assignments produces an odd cycle of length
+seven. The script checks each cycle edge and the closing vertex.
+Complement symmetry is used only to generate examples. Lean imposes no
+such restriction. The examples provide no new parameter exclusion.
+
+## Prior work and remaining question
+
+[Ma and Tang](https://github.com/QuanyuTang/erdos-problem-835/blob/main/On_Problem_835.pdf)
+exclude composite k+1. The [research overview](https://erdosproblems.ai/wiki/research/erdos_835)
+discusses the Steiner partition, the known two-point constraints and
+local compatibility. Related submissions include [the composite case](https://github.com/TheJustinSunPrize/awards/pull/52)
+and [other partial obstructions](https://github.com/TheJustinSunPrize/awards/pull/5078).
+The present contribution formalizes a joint test for the two missing
+layers and their interaction across colours. Even for k=16, this leaves
+the problem of finding a passing outside assignment or excluding them all.
+A negative answer requires exclusions for all remaining k.
