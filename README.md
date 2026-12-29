@@ -68,6 +68,29 @@ outside assignment by [Johnson.odd_obstruction](Reduction.lean).
 The formal graph includes unused isolated pairs so that its vertex type
 does not depend on finding the available colours first.
 
+## A single guessed layer suffices
+
+[Reconstruction](Reconstruction.lean) proves a stronger search reduction.
+Guess only the k-sets containing both marked points. At each site S,
+delete from the palette the colours of the k−1 sets obtained by removing
+an element of S from S+x+y. The remaining pair is forced in any full
+colouring by `permitted_iff`.
+
+For a k-set T avoiding both points, take the union of these available
+pairs over the sites contained in T. The set T is adjacent to both
+extensions at each such site, so its colour lies outside this union.
+Conversely, the rainbow condition on T+x forces every other colour to
+occur among those extensions. Thus exactly one colour survives, and it
+is the colour of T. This is `survivor_iff`. In particular two full
+colourings agreeing on the doubly marked k-sets agree on all outside
+k-sets by `outside_unique`. No complement symmetry or ambient-size
+assumption enters this proof.
+
+With 2k points the guessed layer now has binom(2k−2,k−2) entries.
+A guess with a missing or nonunique survivor cannot extend. Otherwise
+fill in the survivors and run the three original tests. The number of
+possible first layers is still large and the existence question remains.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -78,13 +101,14 @@ lake --wfail build
 python3 check_axioms.py
 lake env leanchecker -v Johnson
 lake env leanchecker -v Reduction
+lake env leanchecker -v Reconstruction
 python3 check_examples.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
 `0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
 revisions in the manifest. The [audit](Audit.lean) explicitly reports
-all 21 theorem declarations. The checker allows only propext,
+all 24 theorem declarations. The checker allows only propext,
 Classical.choice and Quot.sound.
 
 [The independent Python examples](check_examples.py) reconstruct a valid

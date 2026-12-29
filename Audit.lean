@@ -1,4 +1,4 @@
-import Reduction
+import Reconstruction
 #print axioms Johnson.lift_iff
 #print axioms Johnson.near_symm
 #print axioms Johnson.near_card
@@ -20,3 +20,6 @@ import Reduction
 #print axioms Johnson.problem_835_iff
 #print axioms Johnson.parity
 #print axioms Johnson.odd_obstruction
+#print axioms Johnson.permitted_iff
+#print axioms Johnson.survivor_iff
+#print axioms Johnson.outside_unique
