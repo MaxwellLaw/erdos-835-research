@@ -1,4 +1,4 @@
-import Slice
+import Margins
 #print axioms Johnson.lift_iff
 #print axioms Johnson.near_symm
 #print axioms Johnson.near_card
@@ -32,3 +32,6 @@ import Slice
 #print axioms Johnson.missing_row
 #print axioms Johnson.row_pair
 #print axioms Johnson.triple_rows
+#print axioms Johnson.allowed_margin
+#print axioms Johnson.correction_bound
+#print axioms Johnson.centre_margin

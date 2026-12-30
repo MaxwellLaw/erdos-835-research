@@ -151,6 +151,19 @@ colour available after these further deletions. These are derived-design
 constraints, formalized here as consequences of the original rainbow
 hypothesis. They do not exclude every remaining parameter.
 
+## A limitation of the second layer
+
+Around any one centre the single swaps form a Latin square. For **every**
+Latin square of order k ≥ 16, the double swaps have a simultaneous
+fractional assignment satisfying all cell totals and both families of
+point equations. It is strictly positive on every allowed colour.
+The [written construction and proof](RADIUS_TWO.md) use an average of
+four-point exchanges. [Margins.lean](Margins.lean) verifies the three
+numerical bounds in the proof. The combinatorial averaging remains a
+written argument. [The exact tests](check_radius.py) check five examples
+including three different Latin squares of order 16. An integral
+extension and consistency across centres are still required.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -164,13 +177,15 @@ lake env leanchecker -v Reduction
 lake env leanchecker -v Reconstruction
 lake env leanchecker -v Triangle
 lake env leanchecker -v Slice
+lake env leanchecker -v Margins
 python3 check_examples.py
+python3 check_radius.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
 `0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
 revisions in the manifest. The [audit](Audit.lean) explicitly reports
-all 33 theorem declarations. The checker allows only propext,
+all 36 theorem declarations. The checker allows only propext,
 Classical.choice and Quot.sound.
 
 [The independent Python examples](check_examples.py) reconstruct a valid

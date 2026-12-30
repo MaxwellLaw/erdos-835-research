@@ -3,11 +3,11 @@ from pathlib import Path
 import re
 import subprocess
 
-sources = [Path(name + ".lean").read_text() for name in ("Johnson", "Reduction", "Reconstruction", "Triangle", "Slice")]
+sources = [Path(name + ".lean").read_text() for name in ("Johnson", "Reduction", "Reconstruction", "Triangle", "Slice", "Margins")]
 names = ["Johnson." + n for s in sources for n in re.findall(r"^theorem (\w+)", s, re.M)]
-assert len(names) == 33 == len(set(names))
+assert len(names) == 36 == len(set(names))
 audit = Path("Audit.lean").read_text()
-assert audit.splitlines() == ["import Slice"] + ["#print axioms " + n for n in names]
+assert audit.splitlines() == ["import Margins"] + ["#print axioms " + n for n in names]
 assert not any(re.search(r"\b(sorry|sorryAx|admit|native_decide|axiom)\b", s) for s in sources)
 res = subprocess.run(["lake","env","lean","-DwarningAsError=true","Audit.lean"],
                      check=True, stdout=subprocess.PIPE, text=True)

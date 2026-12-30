@@ -20,8 +20,10 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           leanchecker: 'true'
-          leanchecker-args: 'Slice'
+          leanchecker-args: 'Margins'
       - name: Axiom dependency report
         run: python3 check_axioms.py
       - name: Positive and negative tests
         run: python3 check_examples.py
+      - name: Exact rational second layers
+        run: python3 check_radius.py
