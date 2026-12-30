@@ -189,6 +189,16 @@ The invariant argument and the derivation of the congruences are
 written proofs. [check_triples.py](check_triples.py) tests the formulas,
 including direct comparison to small designs.
 
+## Conditional covariance
+
+[The spectrum calculation](CONDITIONAL.md) shows that fixing one block
+and its colour gives a positive semidefinite conditional covariance
+matrix on the full set of block-colour indicators for every even
+k ≥ 16. Its rank is k times (Catalan(k) − 1) minus (k − 1) squared.
+The proof uses the eight-cell counts. The separate Python check
+evaluates signed matrix actions on small parameters. The argument
+does not address four-block consistency.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -209,6 +219,7 @@ python3 check_radius.py
 python3 check_cyclic.py
 python3 check_triples.py
 python3 check_positivity.py
+python3 check_spectrum.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to

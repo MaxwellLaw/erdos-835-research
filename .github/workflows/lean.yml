@@ -33,3 +33,5 @@ jobs:
         run: python3 check_triples.py
       - name: Interior coefficient bounds and tail base
         run: python3 check_positivity.py
+      - name: Conditional covariance eigenvalues
+        run: python3 check_spectrum.py
