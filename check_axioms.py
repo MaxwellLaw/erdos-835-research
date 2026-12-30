@@ -15,7 +15,11 @@ print(res.stdout, end="")
 seen = []
 for line in res.stdout.splitlines():
     m = re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]", line)
-    assert m, line
+    if m is None:
+        clean = re.fullmatch(r"'([\w.]+)' does not depend on any axioms", line)
+        assert clean, line
+        seen.append(clean.group(1))
+        continue
     seen.append(m.group(1))
     assert set(m.group(2).split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}
 assert seen == names
