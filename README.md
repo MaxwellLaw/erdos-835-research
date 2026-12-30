@@ -173,6 +173,19 @@ edge conditions. The checker enumerates one-element deletions directly
 on the labelled blocks and distinguishes the two outcomes. Neither
 certificate settles the existence of a full colouring.
 
+## Three-block counts without a symmetry assumption
+
+[TRIPLES.md](TRIPLES.md) gives the number of ordered triples of any
+three prescribed colours with each eight-cell membership table. The
+formula uses the discriminant of a two-by-two matrix pencil. For every
+odd prime p = k+1 all five count expressions are integral independently
+of the existence of a colouring. Thus an integrality test of these
+counts cannot eliminate a prime parameter. [TripleArithmetic.lean](TripleArithmetic.lean)
+checks the final divisibility from explicit congruence inputs.
+The invariant argument and the derivation of the congruences are
+written proofs. [check_triples.py](check_triples.py) tests the formulas,
+including direct comparison to small designs.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -187,15 +200,17 @@ lake env leanchecker -v Reconstruction
 lake env leanchecker -v Triangle
 lake env leanchecker -v Slice
 lake env leanchecker -v Margins
+lake env leanchecker -v TripleArithmetic
 python3 check_examples.py
 python3 check_radius.py
 python3 check_cyclic.py
+python3 check_triples.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
 `0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
 revisions in the manifest. The [audit](Audit.lean) explicitly reports
-all 36 theorem declarations. The checker allows only propext,
+all 39 theorem declarations. The checker allows only propext,
 Classical.choice and Quot.sound.
 
 [The independent Python examples](check_examples.py) reconstruct a valid

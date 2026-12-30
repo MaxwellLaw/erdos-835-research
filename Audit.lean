@@ -1,4 +1,4 @@
-import Margins
+import TripleArithmetic
 #print axioms Johnson.lift_iff
 #print axioms Johnson.near_symm
 #print axioms Johnson.near_card
@@ -35,3 +35,6 @@ import Margins
 #print axioms Johnson.allowed_margin
 #print axioms Johnson.correction_bound
 #print axioms Johnson.centre_margin
+#print axioms Johnson.odd_square_cancel
+#print axioms Johnson.table_square
+#print axioms Johnson.triple_divisibility

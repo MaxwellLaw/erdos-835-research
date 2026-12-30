@@ -20,7 +20,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           leanchecker: 'true'
-          leanchecker-args: 'Margins'
+          leanchecker-args: 'TripleArithmetic'
       - name: Axiom dependency report
         run: python3 check_axioms.py
       - name: Positive and negative tests
@@ -29,3 +29,5 @@ jobs:
         run: python3 check_radius.py
       - name: Cyclic patch and failed schedule
         run: python3 check_cyclic.py
+      - name: Three-way table counts and modular checks
+        run: python3 check_triples.py
