@@ -1,4 +1,4 @@
-import Reconstruction
+import Triangle
 #print axioms Johnson.lift_iff
 #print axioms Johnson.near_symm
 #print axioms Johnson.near_card
@@ -23,3 +23,7 @@ import Reconstruction
 #print axioms Johnson.permitted_iff
 #print axioms Johnson.survivor_iff
 #print axioms Johnson.outside_unique
+#print axioms Johnson.join_paths
+#print axioms Johnson.layer_path
+#print axioms Johnson.triangle_parity
+#print axioms Johnson.seven_obstruction

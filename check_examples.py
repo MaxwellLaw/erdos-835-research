@@ -84,6 +84,32 @@ def factors(pts):
             yield rest | {edge}
 
 
+def cube_and_triangle_check(pts, classes):
+    # A colour is missing at a 3-set iff that set is a transversal of
+    # its three disjoint pairs. The layer is therefore a binary cube.
+    sites = subs(pts, 3)
+    gaps = {s: tuple(c for c, m in enumerate(classes) if not any(e <= s for e in m))
+            for s in sites}
+    assert all(len(pair) == 2 for pair in gaps.values())
+    for a, matching in enumerate(classes):
+        vs = [s for s in sites if a in gaps[s]]
+        code = {s: tuple(int(min(e) in s) for e in matching) for s in vs}
+        assert len(vs) == len(set(code.values())) == 8
+        for s, t in combinations(vs, 2):
+            dist = sum(i != j for i, j in zip(code[s], code[t]))
+            assert dist == len(s-t)
+    representatives = {pair:s for s,pair in gaps.items() if 0 in s}
+    assert len(representatives) == 10
+    for a,b,c in combinations(range(5), 3):
+        s,t,u = representatives[a,b],representatives[b,c],representatives[a,c]
+        lengths = [len(s-t),len(t-u),len(u-s)]
+        assert sorted(lengths) == [1,1,2]
+        for v,w,color in [(s,t,b),(t,u,c),(u,s,a)]:
+            if len(v-w) == 2:
+                assert any(color in gaps[z] and len(v-z)==len(z-w)==1 for z in sites)
+    return 10
+
+
 def examples():
     assert decide(2, {frozenset([0,1]):0, frozenset([2,3]):0})[0] == "extended"
     print("k=2: valid reconstruction verified on every triple")
@@ -91,9 +117,11 @@ def examples():
     matchings = list(factors(pts))
     assert len(matchings) == 15
     counts = Counter()
+    checked = 0
     for classes in combinations(matchings, 5):
         if len(frozenset.union(*classes)) != 15:
             continue
+        checked += cube_and_triangle_check(pts, classes)
         base = {e: c for c, edges in enumerate(classes) for e in edges}
         outer = {(e | {6,7}): c for e,c in base.items()}
         outer.update({pts-e: c for e,c in base.items()})
@@ -103,7 +131,8 @@ def examples():
             print("k=4: matchings", [[sorted(e) for e in sorted(m, key=sorted)] for m in classes])
             print("sample cycle", [(sorted(s),c) for s,c in witness])
         counts[len(witness)-1] += 1
-    assert sum(counts.values()) == 6
+    assert sum(counts.values()) == 6 and checked == 60
+    print("k=4: all 30 cube layers and 60 mixed obstructions verified")
     print("k=4: six complementary outer assignments up to colour names, odd cycle lengths", dict(counts))
 
 

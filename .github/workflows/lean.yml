@@ -20,7 +20,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           leanchecker: 'true'
-          leanchecker-args: 'Reconstruction'
+          leanchecker-args: 'Triangle'
       - name: Axiom dependency report
         run: python3 check_axioms.py
       - name: Positive and negative tests

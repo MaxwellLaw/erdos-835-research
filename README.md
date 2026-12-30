@@ -91,6 +91,27 @@ A guess with a missing or nonunique survivor cannot extend. Otherwise
 fill in the survivors and run the three original tests. The number of
 possible first layers is still large and the existence question remains.
 
+## A certificate involving three different colours
+
+Theorem [triangle_parity](Triangle.lean) controls interactions that checking
+each single-colour graph on its own misses. Suppose sites S, T, U have
+available pairs {a,b}, {b,c}, {c,a} with distinct a,b,c. Join S to T
+inside the b-layer, T to U inside the c-layer, and U to S inside the
+a-layer. In any extension the sum of the three path lengths must be odd.
+Indeed the three changes of colour add three edges to the closed walk.
+Thus paths of lengths 1, 1, 2 in this order give a seven-edge obstruction
+(`seven_obstruction`). The theorem assumes the paths exist. It supplies
+no claim that every outside assignment contains them.
+
+In each k=4 example the graph of sites missing colour a is a cube. Its
+vertices choose one point from each pair in the matching for a, and
+adjacency flips one choice. All five graphs are therefore bipartite.
+For each pair of colours, select the unique site containing point 0
+with this available pair. The independent script verifies this choice
+exists uniquely in the examples and that every triple gives lengths
+1, 1, 2 in some order. This gives 60 checks over six examples. The
+obstruction uses three different colours simultaneously.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -102,13 +123,14 @@ python3 check_axioms.py
 lake env leanchecker -v Johnson
 lake env leanchecker -v Reduction
 lake env leanchecker -v Reconstruction
+lake env leanchecker -v Triangle
 python3 check_examples.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
 `0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
 revisions in the manifest. The [audit](Audit.lean) explicitly reports
-all 24 theorem declarations. The checker allows only propext,
+all 28 theorem declarations. The checker allows only propext,
 Classical.choice and Quot.sound.
 
 [The independent Python examples](check_examples.py) reconstruct a valid
