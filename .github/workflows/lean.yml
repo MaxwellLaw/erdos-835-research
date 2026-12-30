@@ -31,3 +31,5 @@ jobs:
         run: python3 check_cyclic.py
       - name: Three-way table counts and modular checks
         run: python3 check_triples.py
+      - name: Interior coefficient bounds and tail base
+        run: python3 check_positivity.py

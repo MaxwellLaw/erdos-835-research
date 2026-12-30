@@ -62,6 +62,14 @@ def predictions(k):
         assert all(T % comb(k, j) == 0 for j in d)
         R = [(-1)**j * (T//comb(k, j)) for j in d]
         Hx = H[x]*N
+        for j, dist in enumerate(d):
+            other = sum(R) - R[j]
+            if dist in (0, k):
+                assert 2*Hx == other
+            if dist in (1, k-1):
+                assert (k-1)*Hx == -other
+        if min(min(i,k-i) for i in d) >= 2 and k >= 16:
+            assert k*k*abs(Hx)*(k-1) + 6*T < (k-1)*T
         assert (T + pow(q, -1, modulus)*sum(R) + H[x]*third) % modulus == 0
         assert T % p == Hx % p == 0 and all((r-T) % (p*p) == 0 for r in R)
         assert (q*(T-Hx) + sum(R) - 3*Hx) % modulus == 0

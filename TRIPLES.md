@@ -219,5 +219,6 @@ The [research overview](https://erdosproblems.ai/wiki/research/erdos_835)
 gives the two-block counts. The formula here resolves a different
 aggregate, for three prescribed names and all eight membership cells.
 This note makes no priority claim. Integrality alone is automatic for
-the prime parameters. General nonnegativity, realizability as a joint
-colouring, and the original existence question are separate issues.
+the prime parameters. [The sign proof](POSITIVITY.md) establishes nonnegativity and the
+exact zero pattern for every even k ≥ 16. Realizability as a joint
+colouring and the original existence question remain unresolved.

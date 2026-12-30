@@ -180,7 +180,10 @@ three prescribed colours with each eight-cell membership table. The
 formula uses the discriminant of a two-by-two matrix pencil. For every
 odd prime p = k+1 all five count expressions are integral independently
 of the existence of a colouring. Thus an integrality test of these
-counts cannot eliminate a prime parameter. [TripleArithmetic.lean](TripleArithmetic.lean)
+counts cannot eliminate a prime parameter. [The sign argument](POSITIVITY.md)
+also proves nonnegativity for every even k ≥ 16, with zeros exactly
+at pairwise conflicts. Its finite part uses exact integer arithmetic.
+[TripleArithmetic.lean](TripleArithmetic.lean)
 checks the final divisibility from explicit congruence inputs.
 The invariant argument and the derivation of the congruences are
 written proofs. [check_triples.py](check_triples.py) tests the formulas,
@@ -205,6 +208,7 @@ python3 check_examples.py
 python3 check_radius.py
 python3 check_cyclic.py
 python3 check_triples.py
+python3 check_positivity.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
