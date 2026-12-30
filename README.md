@@ -164,6 +164,15 @@ written argument. [The exact tests](check_radius.py) check five examples
 including three different Latin squares of order 16. An integral
 extension and consistency across centres are still required.
 
+## Cyclic three-layer test at k = 16
+
+[CYCLIC.md](CYCLIC.md) gives a local equivalence under a 17-cycle.
+One certificate colours a subgraph on 3,417 blocks properly. A separate
+schedule passes the 40 individual orbit tests but fails the joint
+edge conditions. The checker enumerates one-element deletions directly
+on the labelled blocks and distinguishes the two outcomes. Neither
+certificate settles the existence of a full colouring.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -180,6 +189,7 @@ lake env leanchecker -v Slice
 lake env leanchecker -v Margins
 python3 check_examples.py
 python3 check_radius.py
+python3 check_cyclic.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to

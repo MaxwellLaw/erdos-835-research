@@ -27,3 +27,5 @@ jobs:
         run: python3 check_examples.py
       - name: Exact rational second layers
         run: python3 check_radius.py
+      - name: Cyclic patch and failed schedule
+        run: python3 check_cyclic.py
