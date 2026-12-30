@@ -1,6 +1,6 @@
 name = "johnson_extension"
 version = "0.1.0"
-defaultTargets = ["Johnson", "Reduction", "Reconstruction", "Triangle"]
+defaultTargets = ["Johnson", "Reduction", "Reconstruction", "Triangle", "Slice"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "Reconstruction"
 
 [[lean_lib]]
 name = "Triangle"
+
+[[lean_lib]]
+name = "Slice"

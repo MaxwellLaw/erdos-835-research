@@ -1,4 +1,4 @@
-import Triangle
+import Slice
 #print axioms Johnson.lift_iff
 #print axioms Johnson.near_symm
 #print axioms Johnson.near_card
@@ -27,3 +27,8 @@ import Triangle
 #print axioms Johnson.layer_path
 #print axioms Johnson.triangle_parity
 #print axioms Johnson.seven_obstruction
+#print axioms Johnson.star
+#print axioms Johnson.unique_partner
+#print axioms Johnson.missing_row
+#print axioms Johnson.row_pair
+#print axioms Johnson.triple_rows

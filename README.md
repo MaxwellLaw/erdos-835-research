@@ -112,6 +112,45 @@ exists uniquely in the examples and that every triple gives lengths
 1, 1, 2 in some order. This gives 60 checks over six examples. The
 obstruction uses three different colours simultaneously.
 
+## Compatibility of the rows attached to a fixed core
+
+Fix a set D of k−2 points and call its complement U, of size k+2.
+Give each pair of U the colour of the pair together with D.
+By [star and unique_partner](Slice.lean), each colour gives a perfect
+matching on U. This is the usual one-factorization constraint. Fixing
+one endpoint leaves k+1 choices for the other. They are pairwise
+adjacent and must all have distinct colours.
+
+For each z in D, colour a triple T of U by the colour of (D−z) ∪ T.
+Call this the row z. The same matching for a colour a is used by every row.
+
+* In a row, the triples of colour a decompose the graph on U obtained by
+  deleting the a-matching into triangles. Indeed, for any pair u,v in U,
+  the star above (D−z) ∪ {u,v} uses colour a once. The choice z completes
+  a matching edge. Otherwise there is exactly one completing point in U.
+  This is `row_pair` together with the injectivity in `star`, which also
+  rules out multiple completions on a matching edge.
+* For a particular triple of U, the rows give **each** colour except the
+  three internal pair colours exactly once. To see this, delete one point
+  from the (k+1)-set D ∪ T. The three deletions in T supply precisely the
+  three distinct pair colours, leaving k−2 different colours for the
+  deletions in D. This is `missing_row` and `triple_rows`.
+
+Thus for a fixed colour, the k−2 triangle decompositions partition all
+triples meeting each matching edge at most once. A single complement of a
+matching has (k+2)k/2 edges, so it needs (k+2)k/6 triangles per row.
+For k=16 each row needs 48 triangles per colour, and each of the 17
+colours has 14 rows. These are necessary counts, not existence claims.
+
+This explains why the k=4 cube argument does not automatically extend.
+When two elements x,y of D are marked, a triple of U avoids three pair
+colours. In addition, deleting any of the other k−4 elements of D uses a
+different colour. Exactly the rows x,y supply the two available choices.
+A transversal of three matching pairs alone need not have the chosen
+colour available after these further deletions. These are derived-design
+constraints, formalized here as consequences of the original rainbow
+hypothesis. They do not exclude every remaining parameter.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -124,13 +163,14 @@ lake env leanchecker -v Johnson
 lake env leanchecker -v Reduction
 lake env leanchecker -v Reconstruction
 lake env leanchecker -v Triangle
+lake env leanchecker -v Slice
 python3 check_examples.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to
 `0df444a360eaa60ab8c11dca51a86af692955474` with all dependency
 revisions in the manifest. The [audit](Audit.lean) explicitly reports
-all 28 theorem declarations. The checker allows only propext,
+all 33 theorem declarations. The checker allows only propext,
 Classical.choice and Quot.sound.
 
 [The independent Python examples](check_examples.py) reconstruct a valid
