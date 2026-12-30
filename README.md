@@ -199,6 +199,15 @@ The proof uses the eight-cell counts. The separate Python check
 evaluates signed matrix actions on small parameters. The argument
 does not address four-block consistency.
 
+## Four blocks of a single colour
+
+[FOUR.md](FOUR.md) proves that restricting the four-block invariant
+polynomial to equality and adjacency has rank k−1 for every even
+k ≥ 8 in the fully symmetric subspace. For k=16, 28 coordinates
+reduce to 13 directions in the homogeneous kernel. This constrains
+differences between any two solutions to the boundary equations.
+It does not establish existence of a solution.
+
 ## Small examples and verification
 
 Run from the project root with elan and Python 3.10 or later.
@@ -220,6 +229,7 @@ python3 check_cyclic.py
 python3 check_triples.py
 python3 check_positivity.py
 python3 check_spectrum.py
+python3 check_four.py
 ```
 
 Lean is pinned to 4.33.1. Mathlib is pinned to

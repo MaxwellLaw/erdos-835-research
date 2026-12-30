@@ -35,3 +35,5 @@ jobs:
         run: python3 check_positivity.py
       - name: Conditional covariance eigenvalues
         run: python3 check_spectrum.py
+      - name: Four-block boundary ranks
+        run: python3 check_four.py
